@@ -119,6 +119,19 @@ export const LESSONS_UNIT_2: LessonModule[] = [
           'Compute radius R: 2/R = 1/3.20 + 1/7.20 = 0.3125 + 0.13889 = 0.45139 m⁻¹ ⇒ R = 2 / 0.45139 = +4.43 m (f = +2.22 m).'
         ],
         answer: '(a) 7.20 m from the wall (s = 3.20 m),   (b) R = +4.43 m'
+      },
+      {
+        id: 'tb-m4-3',
+        title: 'Lecture Example 2 — Convex Mirror & Plane Mirror Dual Light Paths (Slides 42–47)',
+        problem:
+          'A convex spherical mirror with focal length magnitude 24.0 cm (f = −24.0 cm) is placed 20.0 cm to the left of a plane mirror. An object 0.250 cm tall stands midway at 10.0 cm from each mirror. Find image location and attributes for (a) Light Path 1: Object → Convex Mirror → Plane Mirror, and (b) Light Path 2: Object → Plane Mirror → Convex Mirror.',
+        steps: [
+          'Path 1 — Bounce 1 (Convex Mirror, s₁ = 10.0 cm, f = −24.0 cm): 1/s₁′ = 1/(−24.0) − 1/10.0 = −17/120 ⇒ s₁′ = −120/17 ≈ −7.06 cm (7.06 cm behind convex mirror); m₁ = −(−7.059)/10.0 = +12/17 ≈ +0.706 (virtual, upright, diminished).',
+          'Path 1 — Bounce 2 (Plane Mirror): Image 1 is 20.0 + 7.06 = 27.06 cm in front of the plane mirror (s₂ = 460/17 ≈ 27.06 cm) ⇒ s₂′ = −27.06 cm behind plane mirror; m₂ = +1 ⇒ m_total = +12/17 (virtual, upright, diminished relative to original object).',
+          'Path 2 — Bounce 1 (Plane Mirror, s₁ = 10.0 cm): s₁′ = −10.0 cm behind plane mirror; m₁ = +1 (virtual, upright, same size).',
+          'Path 2 — Bounce 2 (Convex Mirror): Image 1 sits 20.0 + 10.0 = 30.0 cm in front of the convex mirror (s₂ = +30.0 cm) ⇒ 1/s₂′ = 1/(−24.0) − 1/30.0 = −9/120 = −3/40 ⇒ s₂′ = −40/3 ≈ −13.33 cm behind convex mirror; m₂ = −(−13.33)/30.0 = +4/9 ≈ +0.444 (virtual, upright, diminished).'
+        ],
+        answer: '(a) s₂′ = −27.06 cm behind plane mirror (m = +12/17);   (b) s₂′ = −13.33 cm behind convex mirror (m = +4/9)'
       }
     ],
     formulas: [
@@ -337,16 +350,16 @@ export const LESSONS_UNIT_2: LessonModule[] = [
           'Virtual object (Case 6, s < 0): a diverging lens can even form a real upright image if −|f| < s < 0!'
         ],
         table: {
-          caption: 'Table 7.2 — All 6 Converging Lens Cases + Diverging Lens Behavior',
-          headers: ['Lens & Object Region', 'Image Location (s′)', 'Nature / Orientation / Size'],
+          caption: 'Table 7.2 — All 6 Converging Lens Cases (Slides 13–14) + Diverging Lens Behavior',
+          headers: ['Slide Case & Object Region', 'Image Location (s′)', 'Nature / Orientation / Size'],
           rows: [
-            ['Converging: Case 1 (s > 2f)', 'f < s′ < 2f (outgoing)', 'Real, Inverted, Diminished'],
-            ['Converging: Case 2 (s = 2f)', 's′ = 2f (outgoing)', 'Real, Inverted, Same Size (m = −1)'],
-            ['Converging: Case 3 (f < s < 2f)', 's′ > 2f (outgoing)', 'Real, Inverted, Enlarged'],
-            ['Converging: Case 4 (s = f)', 's′ → ∞', 'Collimated parallel outgoing beam'],
-            ['Converging: Case 5 (0 < s < f)', 's′ < 0 (incoming side)', 'Virtual, Upright, Enlarged (magnifier)'],
-            ['Converging: Case 6 (s < 0 virtual)', '0 < s′ < f (outgoing)', 'Real, Upright, Diminished'],
-            ['Diverging: Any real s > 0', '−|f| < s′ < 0 (incoming)', 'Virtual, Upright, Diminished']
+            ['Converging Case 1: Outside F₁ (s > 2f)', 'f < s′ < 2f (outgoing)', 'Real, Inverted, Diminished'],
+            ['Converging Case 2: Closer to F₁ (s ≈ 2f)', 's′ ≈ 2f (farther away)', 'Real, Inverted (s = 2f gives m = −1)'],
+            ['Converging Case 3: Even closer to F₁ (f < s < 2f)', 's′ > 2f (even farther)', 'Real, Inverted, Enlarged'],
+            ['Converging Case 4: At F₁ (s = f)', 's′ → ∞', 'Collimated parallel outgoing beam'],
+            ['Converging Case 5: Inside F₁ (0 < s < f)', 's′ < 0 (incoming side)', 'Virtual, Upright, Enlarged (magnifier)'],
+            ['Converging Case 6: Virtual object (s < 0)', '0 < s′ < f (outgoing)', 'Real, Upright, Diminished'],
+            ['Diverging Lens: Any real object (s > 0)', '−|f| < s′ < 0 (incoming)', 'Virtual, Upright, Diminished']
           ]
         }
       },
@@ -362,22 +375,25 @@ export const LESSONS_UNIT_2: LessonModule[] = [
           'Bi-convex lens: R₁ > 0, R₂ < 0 ⇒ f > 0.',
           'Bi-concave lens: R₁ < 0, R₂ > 0 ⇒ f < 0.',
           'Plano-convex lens: flat face has 1/R = 0, curved face gives 1/f = (n − 1)/|R| regardless of which side faces the object!'
-        ]
+        ],
+        insight: {
+          title: 'Note on Lecture Slide 26 ("Sign Convention: Refractive Surface")',
+          body: 'Slide 26 of the Thin Lenses deck (right before Homework 2) recaps the FRONT vs. BACK sign rule for R₁ and R₂ (−R on FRONT, +R on BACK). Beware of a small typo printed on that slide: it accidentally swaps "(real)" and "(virtual)" next to S′. Remember the true physical rule from Slide 4 & Topic 6: for refracting surfaces and lenses, s′ is POSITIVE (real) on the BACK outgoing side and NEGATIVE (virtual) on the FRONT incoming side.'
+        }
       }
     ],
     textbookExamples: [
       {
         id: 'tb-m6-1',
-        title: 'Textbook Example 7.1 — Identifying an Unknown Lens from Same-Side Imaging (Lecture Homework 2)',
+        title: 'Lecture Homework 2 — Unknown Lens from Same-Side Imaging (Last Slide, p27)',
         problem:
-          'A single thin lens forms an image of an object located 20.0 cm in front of the lens. The image forms 8.00 cm from the lens on the SAME side as the object. (a) Find the focal length f and classify the lens as converging or diverging. (b) If the object is 0.400 cm tall, find image height y′ and orientation.',
+          'A lens forms an image of an object. The object is 20.0 cm from the lens. The image is 8.00 cm from the lens on the SAME side as the object. (a) What is the focal length of the lens? Is the lens converging or diverging? (b) If the object is 0.400 cm tall, how tall is the image? Is it erect or inverted? (c) Draw/describe the principal ray diagram.',
         steps: [
-          'Because the image forms on the SAME (incoming) side as the object, s′ is negative (virtual): s = +20.0 cm, s′ = −8.00 cm.',
-          'Apply the thin-lens equation: 1/f = 1/20.0 + 1/(−8.00) = 0.0500 − 0.1250 = −0.0750 cm⁻¹.',
-          'Invert to find f: f = −1 / 0.0750 = −13.33 cm ≈ −13.3 cm. Negative f proves it is a DIVERGING (concave) lens.',
-          'Compute lateral magnification: m = −s′/s = −(−8.00)/20.0 = +0.400 ⇒ y′ = (+0.400)(0.400 cm) = +0.160 cm (upright, diminished).'
+          '(a) Because the image forms on the SAME (incoming) side as the object, s′ is negative (virtual): s = +20.0 cm, s′ = −8.00 cm. Apply the thin-lens equation: 1/f = 1/20.0 + 1/(−8.00) = 0.0500 − 0.1250 = −0.0750 cm⁻¹ ⇒ f = −13.33 cm (diverging lens).',
+          '(b) Lateral magnification: m = −s′/s = −(−8.00)/20.0 = +0.400 ⇒ y′ = (+0.400)(0.400 cm) = +0.160 cm. Positive y′ and m confirm the image is upright (erect) and diminished.',
+          '(c) Principal ray diagram for a diverging lens (f = −13.3 cm): draw the object at s = 20.0 cm to the left of the lens, with F₂ at 13.3 cm on the left and F₁ at 13.3 cm on the right. Trace Ray 1 parallel to the axis, refracting outward as if radiating from virtual F₂ (dashed backward); trace Ray 2 straight through the lens center undeflected; trace Ray 3 aiming toward F₁, refracting parallel (dashed backward). The backward extensions intersect on the incoming side at s′ = −8.00 cm, upright (+0.160 cm).'
         ],
-        answer: '(a) f = −13.3 cm (diverging lens),   (b) y′ = +0.160 cm (upright)'
+        answer: '(a) f = −13.3 cm (diverging lens),   (b) y′ = +0.160 cm (erect/upright)'
       },
       {
         id: 'tb-m6-2',
@@ -492,15 +508,15 @@ export const LESSONS_UNIT_2: LessonModule[] = [
           'Hyperopia (farsightedness): focus lands BEHIND retina → corrected with a CONVERGING (+) lens.'
         ],
         insight: {
-          title: 'Quick Memory Anchor for Eye Corrections',
-          body: 'MYopia has too MUCH bending power (focus falls short, in front of retina) → subtract power with a MINUS (−, diverging) lens. HYperopia lacks enough power for near reading (focus falls behind retina) → add power with a PLUS (+, converging) lens.'
+          title: 'Why the Topic 8 Slide Deck Has 1 Concept Slide + 4 Worked Problems',
+          body: 'In the original 008 Geometric Optics presentation, Slide 69 (this topic’s opening eye-defects diagram) was the sole conceptual slide after Thin Lenses, followed by Examples 4–5, Seatwork, and Homework 1 (Slides 85–89). Because multi-lens optical trains apply the exact same thin-lens and mirror equations sequentially with s₂ = d − s₁′ and m_total = m₁ · m₂, the lecture teaches multi-lens analysis directly through those four worked problems—all fully solved below.'
         }
       }
     ],
     textbookExamples: [
       {
         id: 'tb-m7-1',
-        title: 'Textbook Example 8.1 — Two Converging Lenses Producing a Virtual Object (Lecture Example 4)',
+        title: 'Lecture Example 4 — Two Converging Lenses Producing a Virtual Object (Slides 2–3)',
         problem:
           'Two identical converging thin lenses, each of focal length f₁ = f₂ = +10.0 cm, are separated by d = 15.0 cm. A real object stands s₁ = 15.0 cm to the left of Lens 1. Find (a) the final image location relative to Lens 2, (b) whether it is real or virtual, and (c) whether it is upright or inverted relative to the original object.',
         steps: [
@@ -513,7 +529,7 @@ export const LESSONS_UNIT_2: LessonModule[] = [
       },
       {
         id: 'tb-m7-2',
-        title: 'Textbook Example 8.2 — Diverging Lens Paired with Converging Lens (Lecture Example 5)',
+        title: 'Lecture Example 5 — Diverging Lens Paired with Converging Lens (Slide 4)',
         problem:
           'A diverging lens (f₁ = −10.0 cm) sits 20.0 cm to the left of a converging lens (f₂ = +20.0 cm). A real object 3.00 cm tall stands 20.0 cm to the left of the diverging lens. Verify that the final image is 3.00 cm tall and real.',
         steps: [
@@ -523,6 +539,32 @@ export const LESSONS_UNIT_2: LessonModule[] = [
           'Compute total magnification & height: m₂ = −80.0 / 26.667 = −3.00 ⇒ m_total = (+1/3)(−3.00) = −1.00 ⇒ |y₂′| = 1.00 × 3.00 cm = 3.00 cm (inverted, real).'
         ],
         answer: 's₂′ = +80.0 cm right of Lens 2 (real),  y₂′ = −3.00 cm (3.00 cm tall, inverted)'
+      },
+      {
+        id: 'tb-m7-3',
+        title: 'Lecture Seatwork — Converging + Diverging Lens Pair & Reversed Order (Slide 5)',
+        problem:
+          'An object is placed 35.5 cm to the left of a converging lens (f₁ = +18.8 cm). A diverging lens (f₂ = −88 cm) stands at distance d to the right of the first lens. (A) Find the image formed by the first lens and its magnification. (B) If d = 53.6 cm, find the final image location, magnification, real/virtual nature, and upright/inverted orientation. (C) If the two lenses in (B) are reversed, find and describe the new final image.',
+        steps: [
+          '(A) First lens (s₁ = 35.5 cm, f₁ = +18.8 cm): 1/s₁′ = 1/18.8 − 1/35.5 ⇒ s₁′ = +39.96 cm to the right of Lens 1; m₁ = −39.96 / 35.5 = −1.13.',
+          '(B) Transfer to diverging lens (d = 53.6 cm): s₂ = 53.6 − 39.96 = +13.64 cm (real object in front of Lens 2). Then 1/s₂′ = 1/(−88) − 1/13.64 ⇒ s₂′ = −11.81 cm (11.8 cm to the left of Lens 2, virtual!). Magnification m₂ = −(−11.81)/13.64 = +0.866 ⇒ m_total = (−1.126)(+0.866) = −0.975 (inverted, slightly diminished).',
+          '(C) Reversed order (diverging f₁ = −88 cm first at s₁ = 35.5 cm, converging f₂ = +18.8 cm second at d = 53.6 cm): 1/s₁′ = 1/(−88) − 1/35.5 ⇒ s₁′ = −25.30 cm (m₁ = +0.713). Now s₂ = 53.6 − (−25.30) = +78.90 cm ⇒ 1/s₂′ = 1/18.8 − 1/78.90 ⇒ s₂′ = +24.68 cm to the right of the converging lens; m₂ = −24.68/78.90 = −0.313 ⇒ m_total = (+0.713)(−0.313) = −0.223 (real, inverted, diminished).'
+        ],
+        answer: '(A) s₁′ = +40.0 cm, m₁ = −1.13;   (B) s₂′ = −11.8 cm (virtual, inverted, m = −0.975);   (C) s₂′ = +24.7 cm right of 2nd lens (real, inverted, m = −0.223)'
+      },
+      {
+        id: 'tb-m7-4',
+        title: 'Lecture Homework 1 — Convex Mirror + Convex Lens + Concave Lens Train (Slide 6)',
+        problem:
+          'Given f_convex_mirror = −6.0 cm, f_convex_lens = +10.0 cm, and f_concave_lens = −15.0 cm: an upright arrow sits 8.0 cm to the right of the convex mirror and 8.0 cm to the left of the convex lens; the concave lens sits 15.0 cm to the right of the convex lens. Trace light that travels from Object → Convex Mirror → reflects rightward through Convex Lens → passes through Concave Lens. Locate the final image and classify it as real/virtual and erect/inverted.',
+        steps: [
+          'Step 1 — Convex Mirror (s₁ = +8.0 cm, f = −6.0 cm): 1/s₁′ = 1/(−6.0) − 1/8.0 = −7/24 ⇒ s₁′ = −3.43 cm (3.43 cm behind/left of mirror); m₁ = −(−3.429)/8.0 = +3/7 = +0.429 (virtual, upright).',
+          'Step 2 — Convex Lens (distance from mirror to convex lens is 8.0 + 8.0 = 16.0 cm): s₂ = 16.0 − (−3.429) = +19.43 cm. Apply 1/s₂′ = 1/10.0 − 1/19.429 ⇒ s₂′ = +20.61 cm to the right of the convex lens; m₂ = −20.606 / 19.429 = −1.061.',
+          'Step 3 — Concave Lens (separated by d = 15.0 cm to the right of convex lens): since s₂′ = 20.61 cm > 15.0 cm, Image 2 lies 5.61 cm PAST the concave lens ⇒ virtual object s₃ = 15.0 − 20.606 = −5.61 cm!',
+          'Solve Concave Lens (f₃ = −15.0 cm): 1/s₃′ = 1/(−15.0) − 1/(−5.606) = −0.06667 + 0.17838 = +0.1117 cm⁻¹ ⇒ s₃′ = +8.95 cm to the right of the concave lens (REAL!).',
+          'Total magnification: m₃ = −(+8.952)/(−5.606) = +1.597 ⇒ m_total = (+0.429)(−1.061)(+1.597) = −0.726 (INVERTED relative to original object).'
+        ],
+        answer: '(b) 8.95 cm to the right of the concave lens;   (c) Real (s₃′ > 0);   (d) Inverted (m_total = −0.726)'
       }
     ],
     formulas: [

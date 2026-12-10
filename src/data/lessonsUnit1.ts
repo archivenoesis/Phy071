@@ -284,20 +284,20 @@ export const LESSONS_UNIT_1: LessonModule[] = [
     textbookExamples: [
       {
         id: 'tb-m1-1',
-        title: 'Textbook Example 2.1 — Two-Layer Water & Unknown Slab X (Lecture Example 1)',
+        title: 'Lecture Example 1 — Two-Layer Water & Unknown Slab X (Slide 20 / Orig. 74)',
         problem:
-          'A layer of water (n_w = 1.333) rests on top of a flat slab of unknown transparent material X inside a beaker. A laser beam travels upward from inside material X at θ_X = 65.0° to the normal, refracts into the water at θ_w = 48.0°, and then exits from the water into air (n_air = 1.00). Find (a) the refractive index n_X of material X and (b) the exit angle θ_air in air.',
+          'A layer of water (n_w = 1.33) rests on top of a flat slab of unknown transparent material X inside a beaker. A laser ray travels upward from inside material X making a 65° angle with the horizontal boundary (interface), refracts into the water at θ_w = 48° from the normal, and then exits from the water into air (n_air = 1.00). Find (a) the refractive index n_X of material X and (b) the exit angle θ_air with the normal in air.',
         steps: [
-          'At the X–water interface, apply Snell’s law: n_X sin 65.0° = n_w sin 48.0°.',
-          'Solve for n_X: n_X = (1.333 × sin 48.0°) / sin 65.0° = (1.333 × 0.74314) / 0.90631 = 1.093.',
-          'At the water–air parallel interface, the incidence angle in water equals θ_w = 48.0°. Check if it exits: 1.333 × sin 48.0° = 0.9906 ≤ 1.00.',
-          'Apply Snell’s law into air: 1.00 sin θ_air = 0.9906 ⇒ θ_air = arcsin(0.9906) = 82.1°.'
+          'Convert the 65° interface angle in slab X to the normal angle: θ_X = 90° − 65° = 25°.',
+          'At the X–water interface, apply Snell’s law: n_X sin 25° = n_w sin 48°.',
+          'Solve for n_X: n_X = (1.33 × sin 48°) / sin 25° = (1.33 × 0.74314) / 0.42262 = 2.34.',
+          'At the water–air parallel interface, the incidence angle in water equals θ_w = 48°. Apply Snell’s law into air: 1.00 sin θ_air = 1.33 sin 48° = 0.98838 ⇒ θ_air = arcsin(0.98838) = 81.26°.'
         ],
-        answer: '(a) n_X = 1.09,   (b) θ_air = 82.1°'
+        answer: '(a) n_X = 2.34,   (b) θ_air = 81.26°'
       },
       {
         id: 'tb-m1-2',
-        title: 'Textbook Example 2.2 — Mirrored-Bottom Beaker (Lecture Seatwork I)',
+        title: 'Lecture Seatwork I — Mirrored-Bottom Beaker (Slide 27 / Orig. 77)',
         problem:
           'A beaker with a flat mirrored bottom holds a liquid of index n = 1.63. A laser ray enters the top liquid surface from air at 42.5° from the normal. (a) At what angle from the normal does it strike the mirrored bottom? (b) At what angle from the normal does it exit back into air after reflecting off the bottom?',
         steps: [
@@ -308,6 +308,19 @@ export const LESSONS_UNIT_1: LessonModule[] = [
           'By reversibility of Snell’s law: 1.63 sin 24.49° = 1.00 sin θ_exit ⇒ θ_exit = 42.5°.'
         ],
         answer: '(a) 24.5° from normal,   (b) 42.5° from normal'
+      },
+      {
+        id: 'tb-m1-3',
+        title: 'Lecture Example 3 — Half-Angle Refraction in Glass (Slide 23 / Orig. 76)',
+        problem:
+          'What should be the angle of incidence φ in air (n_air = 1.00) for glass (n = 1.60) so that the angle of refraction inside the glass equals φ/2?',
+        steps: [
+          'Apply Snell’s law: 1.00 sin φ = 1.60 sin(φ/2).',
+          'Substitute the half-angle identity sin(φ/2) = √[(1 − cos φ)/2] and square both sides: sin²φ = (1.60)² (1 − cos φ) / 2 ⇒ 2 sin²φ = 2.56 (1 − cos φ).',
+          'Use sin²φ = 1 − cos²φ = (1 − cos φ)(1 + cos φ): 2(1 − cos φ)(1 + cos φ) = 2.56 (1 − cos φ).',
+          'Divide out (1 − cos φ) for φ ≠ 0: 2(1 + cos φ) = 2.56 ⇒ 1 + cos φ = 1.28 ⇒ cos φ = 0.28 ⇒ φ = arccos(0.28) = 73.74° ≈ 74°.'
+        ],
+        answer: 'φ = 73.7° (≈ 74°)'
       }
     ],
     formulas: [
@@ -450,29 +463,40 @@ export const LESSONS_UNIT_1: LessonModule[] = [
     textbookExamples: [
       {
         id: 'tb-m2-1',
-        title: 'Textbook Example 3.1 — Grazing Exit in a Right-Angle Prism (Lecture Example 2)',
+        title: 'Lecture Example 2 — 90° Right-Angle Prism Grazing Exit (Slide 12 / Orig. 75)',
         problem:
-          'A horizontal light ray in air enters the vertical leg of a 45°–45°–90° right-angle prism (normal incidence on the vertical face) and strikes the angled 45° hypotenuse internally, emerging into air grazing right along the hypotenuse (θ_air = 90°). What is the refractive index n of this prism?',
+          'Light strikes one face of a 90° corner prism in air at incidence angle φ₁ = 40.0°, refracts across to the perpendicular second face, and emerges grazing right along that second face (φ₄ = 90°). Determine the refractive index n of the prism.',
         steps: [
-          'Normal entry onto the vertical leg means θ₁ = 0° → θ₂ = 0° inside the glass.',
-          'By geometry of the 45°–45°–90° right triangle, the ray hits the hypotenuse at incidence angle θ_i = 45.0° from the normal.',
-          'Grazing exit along the hypotenuse means θ_i equals the critical angle: θ_crit = 45.0°.',
-          'Apply sin θ_crit = n_air / n: n = 1.00 / sin 45.0° = 1.00 / 0.70711 = 1.414 (≈ √2).'
+          'At the entry face: 1.00 sin 40.0° = n sin φ₂.',
+          'Inside the 90° corner prism, normal geometry gives φ₂ + φ₃ = 90.0° ⇒ φ₃ = 90.0° − φ₂.',
+          'At the second face (grazing exit at critical angle): n sin(90.0° − φ₂) = 1.00 sin 90° = 1 ⇒ n cos φ₂ = 1.',
+          'Divide the two equations: (n sin φ₂) / (n cos φ₂) = tan φ₂ = sin 40.0° = 0.64279 ⇒ φ₂ = arctan(0.64279) = 32.73°.',
+          'Compute refractive index: n = 1 / cos(32.73°) = 1.19.'
         ],
-        answer: 'n = 1.414 (≈ √2)'
+        answer: 'n = 1.19'
       },
       {
         id: 'tb-m2-2',
-        title: 'Textbook Example 3.2 — Testing TIR Inside a 60° Equilateral Prism (Lecture Example 6)',
+        title: 'Lecture Example 6 — 60° Prism Critical Angle & Entry Incidence (Slide 19 / Orig. 81)',
         problem:
-          'A ray enters one face of an equilateral 60° glass prism (n = 1.52) in air at incidence angle θ₁ = 40.0°. Determine whether the ray undergoes total internal reflection at the opposite prism face.',
+          'Light enters a prism with a 60.0° apex angle from air and strikes the second face right at its critical angle θ_crit = 42.0°. Find the required entry angle of incidence θ₁ in air.',
         steps: [
-          'Compute critical angle for crown glass in air: θ_crit = arcsin(1.00 / 1.52) = 41.1°.',
-          'Compute entry refraction angle θ₂: 1.00 sin 40.0° = 1.52 sin θ₂ ⇒ θ₂ = arcsin(0.64279 / 1.52) = 25.0°.',
-          'Use prism apex geometry (A = 60°): θ₃ = A − θ₂ = 60.0° − 25.0° = 35.0°.',
-          'Compare θ₃ with θ_crit: since 35.0° < 41.1°, TIR does NOT occur; the ray refracts out into air at 1.52 sin 35.0° = 0.8718 ⇒ θ₄ = 60.7°.'
+          'Compute the prism refractive index from the critical angle at face 2: n = 1.00 / sin 42.0° = 1.494.',
+          'Use prism apex geometry (θ₂ + θ₃ = A = 60.0°): θ₂ = 60.0° − 42.0° = 18.0°.',
+          'Apply Snell’s law at entry face 1: 1.00 sin θ₁ = 1.494 sin 18.0° = 0.4618 ⇒ θ₁ = arcsin(0.4618) = 27.5°.'
         ],
-        answer: 'No TIR (θ₃ = 35.0° < 41.1°); ray exits at θ₄ = 60.7°'
+        answer: 'θ₁ = 27.5°'
+      },
+      {
+        id: 'tb-m2-3',
+        title: 'Textbook Example 3.3 — Minimum Index for 45° Porro Prism TIR',
+        problem:
+          'A horizontal ray enters normal to the leg of a 45°–45°–90° Porro prism and strikes the 45° hypotenuse internally. What minimum refractive index n is required for total internal reflection back in air?',
+        steps: [
+          'Normal entry onto the vertical leg gives θ₁ = 0° → θ₂ = 0°, so internal incidence on the hypotenuse is θ_i = 45.0°.',
+          'For TIR threshold, set θ_crit ≤ 45.0°: sin 45.0° ≥ 1.00 / n ⇒ n ≥ 1.00 / sin 45.0° = √2 = 1.414.'
+        ],
+        answer: 'n ≥ 1.414 (≈ √2)'
       }
     ],
     formulas: [
@@ -594,7 +618,7 @@ export const LESSONS_UNIT_1: LessonModule[] = [
     textbookExamples: [
       {
         id: 'tb-m3-1',
-        title: 'Textbook Example 4.1 — Polarizing Reflection on Unknown Glass (Lecture Example 4)',
+        title: 'Lecture Example 4 — Polarizing Reflection on Unknown Glass (Slide 16 / Orig. 78)',
         problem:
           'A parallel beam of unpolarized light in air (n_a = 1.00) strikes a flat glass surface at 54.5° from the normal. The reflected beam is completely linearly polarized. Find (a) the refractive index n of the glass and (b) the angle of refraction θ_b of the transmitted beam.',
         steps: [
@@ -606,8 +630,23 @@ export const LESSONS_UNIT_1: LessonModule[] = [
         answer: '(a) n = 1.40,   (b) θ_b = 35.5°'
       },
       {
+        id: 'tb-m3-3',
+        title: 'Lecture Example 5 — Two-Prism Plate with Brewster Reflection (Slide 19 / Orig. 80)',
+        problem:
+          'A 1.00-cm-thick by 4.00-cm-long rectangular glass block is formed from two joined right-triangle prisms: top prism index n′ = 1.486 and bottom prism index n″ = 1.878, surrounded by air (n = 1.00). Unpolarized light hits the top face so the reflected ray is completely linearly polarized. Determine the exit angle ε into air through the bottom face.',
+        steps: [
+          'At Interface A (air → top prism n′ = 1.486), complete reflection polarization means incidence is Brewster’s angle: tan θ_p = 1.486 / 1.00 ⇒ θ_p = arctan(1.486) = 56.06°.',
+          'Refracted angle α at Interface A: α = 90° − θ_p = 33.94° (or via Snell: sin α = sin 56.06° / 1.486 ⇒ α = 33.94°).',
+          'Prism diagonal tilt angle φ from block dimensions (1.00 cm × 4.00 cm): tan φ = 1.00 / 4.00 = 0.25 ⇒ φ = 14.04°.',
+          'At Interface B (n′ → n″), triangle sum gives (90° − α) + β + 90° + φ = 180° ⇒ β = α − φ = 33.94° − 14.04° = 19.90°.',
+          'Refract across Interface B: n′ sin β = n″ sin γ ⇒ γ = arcsin((1.486 / 1.878) sin 19.90°) = 15.63°.',
+          'At bottom Interface C (n″ → air), triangle geometry gives δ = φ + γ = 14.04° + 15.63° = 29.66°; Snell’s law gives sin ε = 1.878 sin 29.66° ⇒ ε = 68.34°.'
+        ],
+        answer: 'ε = 68.34°'
+      },
+      {
         id: 'tb-m3-2',
-        title: 'Textbook Example 4.2 — Three-Polarizer Stack & Removing the Middle Filter (Lecture Example 7)',
+        title: 'Lecture Example 7 — Three-Polarizer Stack & Removing Middle Filter (Slide 24 / Orig. 79)',
         problem:
           'Unpolarized light of intensity I₀ passes through three ideal polarizers stacked with transmission axes at 0° (filter 1), 60° (filter 2), and 90° (filter 3). (a) Find the transmitted intensity after filter 1 (I₁), filter 2 (I₂), and filter 3 (I₃) in terms of I₀. (b) What is I₃ if the middle 60° filter is removed?',
         steps: [
@@ -617,6 +656,19 @@ export const LESSONS_UNIT_1: LessonModule[] = [
           'If middle filter 2 is removed, filter 3 receives light directly from filter 1 at φ₁₃ = 90° − 0° = 90° ⇒ I₃ = 0.50 I₀ cos²(90°) = 0.'
         ],
         answer: '(a) I₁ = 0.50 I₀, I₂ = 0.125 I₀, I₃ = 0.09375 I₀;   (b) 0 (complete darkness)'
+      },
+      {
+        id: 'tb-m3-4',
+        title: 'Lecture Seatwork II — Finding Incident I₀ from Three-Filter Output (Slide 27 / Orig. 79)',
+        problem:
+          'Unpolarized light of unknown intensity I₀ passes through three polarizing sheets oriented at 0°, 23.6°, and 62.2°. The emerging intensity at point C is I_C = 75.5 W/cm². (a) Determine I₀. (b) Find I_C if the middle (23.6°) filter is removed.',
+        steps: [
+          'After filter 1 (point A): I_A = I₀ / 2 = 0.50 I₀.',
+          'After filter 2 (point B, Δθ = 23.6°): I_B = (0.50 I₀) cos²(23.6°) = 0.41986 I₀.',
+          'After filter 3 (point C, relative Δθ = 62.2° − 23.6° = 38.6°): I_C = (0.41986 I₀) cos²(38.6°) = 0.25644 I₀ = 75.5 W/cm² ⇒ I₀ = 75.5 / 0.25644 = 294.4 W/cm².',
+          'With middle filter removed (relative Δθ = 62.2° − 0° = 62.2°): I_C′ = (0.50 × 294.416) cos²(62.2°) = 32.02 W/cm².'
+        ],
+        answer: '(a) I₀ = 294.4 W/cm²,   (b) I_C′ = 32.02 W/cm²'
       }
     ],
     formulas: [

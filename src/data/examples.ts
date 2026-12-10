@@ -151,36 +151,36 @@ export const WORKED_EXAMPLES: WorkedExample[] = [
     sourceTag: 'Light Unit · Seatwork I (Slide 77)',
     title: 'Mirrored-Bottom Liquid Tank Reflection & Refraction',
     problemStatement:
-      'A flat mirrored-bottom tank is filled with liquid of refractive index n = 1.60. A laser beam enters from air at incidence angle θ₁ = 42.5° from the normal, reflects off the bottom mirror, and exits back into air. Find the refracted angle θ₂ inside the liquid.',
+      'A flat mirrored-bottom tank is filled with liquid of refractive index n = 1.63. A laser beam enters from air at incidence angle θ₁ = 42.5° from the normal, reflects off the bottom mirror, and exits back into air. Find the refracted angle θ₂ inside the liquid.',
     givens: [
       { label: 'Incident angle in air θ₁', value: '42.5°' },
-      { label: 'Refractive indices', value: 'n_air = 1.00, n_liquid = 1.60' }
+      { label: 'Refractive indices', value: 'n_air = 1.00, n_liquid = 1.63' }
     ],
     formulaUsed: 'n_air sin θ₁ = n_liquid sin θ₂   and   θ_exit = θ₁',
     ladder: [
       {
         label: 'Given',
         detail: 'Light enters liquid from air.',
-        math: 'n₁ = 1.00, θ₁ = 42.5°, n₂ = 1.60'
+        math: 'n₁ = 1.00, θ₁ = 42.5°, n₂ = 1.63'
       },
       {
         label: 'Snell’s Law (Entry)',
         detail: 'Compute refracted angle θ₂ in liquid.',
-        math: 'sin θ₂ = (1.00 sin 42.5°) / 1.60 = 0.6756 / 1.60 = 0.4222'
+        math: 'sin θ₂ = (1.00 sin 42.5°) / 1.63 = 0.6756 / 1.63 = 0.4145'
       },
       {
         label: 'Mirror Reflection',
         detail: 'By symmetry of horizontal bottom mirror, incidence = reflection = θ₂.',
-        math: 'θ_refl = 24.98°'
+        math: 'θ_refl = 24.49°'
       },
       {
         label: 'Final Answer',
-        detail: 'Exiting back to air restores φ = θ₁ = 42.5°; angle in liquid is 24.98°.',
-        math: 'θ₂ = 24.98°  (exit angle φ = 42.5°)'
+        detail: 'Exiting back to air restores φ = θ₁ = 42.5°; angle in liquid is 24.49°.',
+        math: 'θ₂ = 24.49°  (exit angle φ = 42.5°)'
       }
     ],
-    finalAnswer: '24.98° in liquid (exits at 42.5°)',
-    numericAnswer: 24.98,
+    finalAnswer: '24.49° in liquid (exits at 42.5°)',
+    numericAnswer: 24.49,
     answerUnit: '°',
     tolerance: 0.2,
     practice: {

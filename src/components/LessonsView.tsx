@@ -10,12 +10,16 @@ import {
   ExternalLink,
   FileText,
   Lightbulb,
-  Loader2,
+  PlayCircle,
   X
 } from 'lucide-react';
 import { LESSONS } from '../data/lessons';
 import { ModuleId } from '../types/optics';
 import { LessonDiagrams } from './LessonDiagrams';
+import { SlidePdfViewer } from './SlidePdfViewer';
+import { TopicAudioStage } from './TopicAudioStage';
+
+const AUDIO_ANIMATIONS_AVAILABLE = false;
 
 interface LessonsViewProps {
   selectedModule: ModuleId;
@@ -31,7 +35,7 @@ export function LessonsView({
   onToggleReviewed
 }: LessonsViewProps) {
   const [slidesOpen, setSlidesOpen] = useState(false);
-  const [pdfLoading, setPdfLoading] = useState(false);
+  const [audioStageOpen, setAudioStageOpen] = useState(false);
 
   const currentIdx = Math.max(
     0,
@@ -46,7 +50,6 @@ export function LessonsView({
 
   useEffect(() => {
     setSlidesOpen(false);
-    setPdfLoading(false);
   }, [lesson.id]);
 
   useEffect(() => {
@@ -64,7 +67,6 @@ export function LessonsView({
   };
 
   const handleOpenSlides = () => {
-    setPdfLoading(true);
     setSlidesOpen(true);
   };
 
@@ -209,8 +211,35 @@ export function LessonsView({
             <div className="flex flex-wrap items-center gap-2 sm:shrink-0 sm:flex-col sm:items-end">
               <button
                 type="button"
+                disabled={!AUDIO_ANIMATIONS_AVAILABLE}
+                title={
+                  AUDIO_ANIMATIONS_AVAILABLE
+                    ? 'Toggle interactive audio & animations'
+                    : 'Audio & animations are not yet available — pending audio tracks'
+                }
+                onClick={() => {
+                  if (AUDIO_ANIMATIONS_AVAILABLE) setAudioStageOpen((o) => !o);
+                }}
+                className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition sm:w-full sm:flex-none whitespace-nowrap ${
+                  !AUDIO_ANIMATIONS_AVAILABLE
+                    ? 'cursor-not-allowed border border-slate-200 bg-slate-100 text-slate-400 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-500'
+                    : audioStageOpen
+                      ? 'bg-indigo-600 text-white hover:bg-indigo-700'
+                      : 'bg-sky-600 text-white hover:bg-sky-700'
+                }`}
+              >
+                <PlayCircle className="h-4 w-4 shrink-0" />
+                {!AUDIO_ANIMATIONS_AVAILABLE
+                  ? 'Audio & Animations (Not Yet Available)'
+                  : audioStageOpen
+                    ? 'Hide Audio & Animations'
+                    : 'Audio & Animations'}
+              </button>
+
+              <button
+                type="button"
                 onClick={handleOpenSlides}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-sky-600 dark:hover:bg-sky-700 sm:w-full sm:flex-none whitespace-nowrap"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 sm:w-full sm:flex-none whitespace-nowrap"
               >
                 <FileText className="h-4 w-4 shrink-0" />
                 Open Lecture Slides (PDF)
@@ -287,6 +316,15 @@ export function LessonsView({
             </div>
           </div>
         </header>
+
+        {/* On-Demand Audio & Animated Physics Visuals */}
+        {AUDIO_ANIMATIONS_AVAILABLE && audioStageOpen && (
+          <TopicAudioStage
+            moduleId={lesson.id}
+            topicTitle={lesson.title}
+            onClose={() => setAudioStageOpen(false)}
+          />
+        )}
 
         {/* Interactive SVG Figure */}
         <LessonDiagrams diagramType={lesson.diagramType} />
@@ -565,23 +603,8 @@ export function LessonsView({
               </div>
             </div>
 
-            <div className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200 sm:hidden">
-              On mobile browsers, tap <strong>Open Full PDF</strong> or <strong>Download</strong> above if your browser does not scroll PDF embeds inline.
-            </div>
-
-            <div className="relative flex-1 bg-slate-100 dark:bg-slate-950">
-              {pdfLoading && (
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-100/90 text-slate-700 dark:bg-slate-950/90 dark:text-slate-300">
-                  <Loader2 className="h-6 w-6 animate-spin text-sky-600 dark:text-sky-400" />
-                  <p className="text-xs font-medium">Loading topic slides on demand...</p>
-                </div>
-              )}
-              <iframe
-                src={resolvedSlidesUrl}
-                onLoad={() => setPdfLoading(false)}
-                title={`${lesson.title} Lecture Slides PDF`}
-                className="h-full w-full"
-              />
+            <div className="min-h-0 flex-1 overflow-hidden">
+              <SlidePdfViewer url={resolvedSlidesUrl} title={lesson.title} />
             </div>
           </div>
         </div>
