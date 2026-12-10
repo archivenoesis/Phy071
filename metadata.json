@@ -1,0 +1,8 @@
+{
+  "name": "PHY 081 — Optics Exam Reviewer & Workbook",
+  "description": "Offline-ready interactive exam reviewer, ray-optics visualizer, practice data tables, 160-item question bank, and timed mock exam for PHY 081 University Physics 2 (Light & Geometric Optics).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
